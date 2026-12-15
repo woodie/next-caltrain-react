@@ -77,7 +77,7 @@ changes. It can also be run by hand.
   `calendar_dates.txt`: weekend service on a weekday is `1`, the modified
   schedule is `2`).
 - **Date corrections** go in `scripts/schedule/date-overrides.json`, where
-  GTFS disagrees with Caltrain's published PDF, which is the reference (see
+  GTFS disagrees with Caltrain's website or published PDF, the reference (see
   `docs/DATA_QUALITY.md`): a date and its service code, or `null` to remove a
   date GTFS has wrong. The timetable files keep GTFS's own dates; only
   `schedule.json` has the corrections, so editing the file and merging is
