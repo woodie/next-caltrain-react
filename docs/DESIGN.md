@@ -67,16 +67,21 @@ agreed; the next is expected around January 2027.) Merging only adds the
 files.
 
 **Switch schedule** (`.github/workflows/switch-schedule.yml`), daily at
-3:30 AM PDT (2:30 AM PST), after the schedule day starts: copies the
+3:30 AM PDT (2:30 AM PST), after the schedule day starts: writes the
 timetable with the latest go-live date that has arrived to
-`public/feed/schedule.json`, then commits and deploys. On most days nothing
+`public/feed/schedule.json`, with the date corrections below, then commits
+and deploys. On most days nothing
 changes. It can also be run by hand.
 
-- **Holidays come from GTFS alone,** as do the special dates (from
+- **Holidays come from GTFS,** as do the special dates (from
   `calendar_dates.txt`: weekend service on a weekday is `1`, the modified
-  schedule is `2`). Where GTFS disagrees with Caltrain's published PDF
-  (see `docs/DATA_QUALITY.md`), this feed shows GTFS's
-  version, e.g. MLK Day 2027 as January 27 rather than 18.
+  schedule is `2`).
+- **Date corrections** go in `scripts/schedule/date-overrides.json`, where
+  Caltrain's published modified schedule disagrees with GTFS (see
+  `docs/DATA_QUALITY.md`): a date and its service code, or `null` to remove a
+  date GTFS has wrong. The timetable files keep GTFS's own dates; only
+  `schedule.json` has the corrections, so editing the file and merging is
+  enough, with no new timetable. Remove a correction once GTFS agrees.
 - **Timetables are formatted one train per line,** so a pull request shows
   exactly which trains changed.
 - **GitHub turns off scheduled workflows** in public repos after 60 days

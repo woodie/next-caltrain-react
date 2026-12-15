@@ -141,6 +141,17 @@ export function specialDates (calendarDates: Row[], services: Services, since = 
   return out
 }
 
+/** Corrections to GTFS's special dates: a service code sets a date, null removes it. */
+export function withDateOverrides (dates: Record<string, number>, overrides: Record<string, number | null>): Record<string, number> {
+  const merged: Record<string, number | null> = { ...dates, ...overrides }
+  const out: Record<string, number> = {}
+  for (const date of Object.keys(merged).sort()) {
+    const service = merged[date]
+    if (service !== null) out[date] = service
+  }
+  return out
+}
+
 /** "14:52:00" -> 892; times past midnight run over 1440 ("24:05:00" -> 1445). */
 function minutes (time: string): number {
   const [h, m] = time.split(':').map(Number)

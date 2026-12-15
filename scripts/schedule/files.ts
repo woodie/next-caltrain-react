@@ -8,6 +8,7 @@ import { existsSync, readFileSync, writeFileSync } from 'node:fs'
 export const FEED_DIR = 'public/feed'
 export const CURRENT = `${FEED_DIR}/schedule.json`
 export const GO_LIVE = `${FEED_DIR}/go-live.json`
+export const DATE_OVERRIDES = 'scripts/schedule/date-overrides.json'
 
 export type GoLiveDates = Record<string, string> // timetable file name -> YYYY-MM-DD
 
@@ -18,6 +19,10 @@ export function timetableName (scheduleDate: number): string {
 }
 
 export const timetablePath = (name: string) => `${FEED_DIR}/${name}`
+
+export function readDateOverrides (): Record<string, number | null> {
+  return existsSync(DATE_OVERRIDES) ? JSON.parse(readFileSync(DATE_OVERRIDES, 'utf8')) : {}
+}
 
 export function readGoLive (): GoLiveDates {
   return existsSync(GO_LIVE) ? JSON.parse(readFileSync(GO_LIVE, 'utf8')) : {}
