@@ -1,8 +1,11 @@
 # Schedule data quality
 
 Caltrain publishes six schedules (weekday, weekend and modified, each
-northbound and southbound) two ways: as GTFS, used by other apps and Google
-Maps, and as website schedules and PDFs, used by people. We compare the two.
+northbound and southbound) two ways: as website schedules and PDFs, used by
+people, and as GTFS, used by other apps and Google Maps. Caltrain's staff
+review the PDFs before they're published, while GTFS is generated and may
+never be read by a person, so an error in it can go unnoticed. The PDFs are
+the reference, and we check GTFS against them.
 
 **MLK Day 2027 is wrong in GTFS.** It's listed as Wednesday, January 27,
 2027. MLK Day is Monday, January 18, 2027.
@@ -12,7 +15,8 @@ Maps, and as website schedules and PDFs, used by people. We compare the two.
 
 **Two Diridon times differ.** Southbound trains 104 and 108 reach San Jose
 Diridon at 6:52a and 8:14a in the PDF, and at 7:03a and 8:23a in GTFS, which
-gives one time per stop. Both reach Tamien at the same time in each.
+gives one time per stop. Both reach Tamien at the same time in each. The feed
+still shows GTFS's times.
 
 `scripts/schedule/date-overrides.json` corrects the two dates in the feed.
 
