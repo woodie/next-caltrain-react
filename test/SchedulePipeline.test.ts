@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { buildSchedule, feedVersionMs } from '../scripts/schedule/build.ts'
+import { buildSchedule, feedVersionMs, withDateOverrides } from '../scripts/schedule/build.ts'
 import { changes, check, formatSchedule } from '../scripts/schedule/check.ts'
 import { effectiveDate } from '../scripts/schedule/caltrain.ts'
 import { liveOn, pacificToday, pacificTomorrow, timetableName } from '../scripts/schedule/files.ts'
@@ -100,6 +100,34 @@ describe('Schedule pipeline', () => {
 
       it('drops dates before the go-live date', () => {
         expect(buildSchedule(gtfs(), '2026-11-27').schedule.specialDates).toEqual({ '2026-11-27': 2 })
+      })
+    })
+  })
+
+  describe('.withDateOverrides()', () => {
+    const dates = { '2026-11-26': 1, '2027-01-27': 2 }
+
+    context('for a date GTFS left out', () => {
+      const overridden = withDateOverrides(dates, { '2027-01-18': 2 })
+
+      it('adds it, keeping the dates in order', () => {
+        expect(Object.entries(overridden)).toEqual([['2026-11-26', 1], ['2027-01-18', 2], ['2027-01-27', 2]])
+      })
+    })
+
+    context('for a date GTFS has wrong', () => {
+      const overridden = withDateOverrides(dates, { '2027-01-27': null })
+
+      it('removes it', () => {
+        expect(overridden).toEqual({ '2026-11-26': 1 })
+      })
+    })
+
+    context('for a date GTFS has with another service', () => {
+      const overridden = withDateOverrides(dates, { '2026-11-26': 2 })
+
+      it('uses the override', () => {
+        expect(overridden).toEqual({ '2026-11-26': 2, '2027-01-27': 2 })
       })
     })
   })

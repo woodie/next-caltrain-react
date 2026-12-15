@@ -38,8 +38,9 @@ own docs still call the reference, has fallen behind.
 - **This is the production feed.** The PWA and KaiOS app read it, and so
   do the next iOS and Android builds. next-caltrain-pwa's pipeline is
   retired; it only keeps a frozen copy for the iOS 1.3 build in App Review.
-- **Known GTFS issue:** MLK Day 2027 is listed as January 27 instead of 18
-  (`docs/DATA_QUALITY.md`, for Caltrain).
+- **Known GTFS issues:** MLK Day 2027 is listed as January 27 instead of
+  18, and Presidents' Day 2027 is missing (`docs/DATA_QUALITY.md`, for
+  Caltrain). `scripts/schedule/date-overrides.json` corrects both in the feed.
 - **The Update schedule workflow** ran by hand once (no new timetable, as
   expected). Its pull-request path hasn't run on GitHub yet; a forced run
   would exercise it (close that PR unmerged).
