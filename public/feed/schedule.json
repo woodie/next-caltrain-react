@@ -1,7 +1,5 @@
 {
   "specialDates": {
-    "2026-11-26": 1,
-    "2026-11-27": 2,
     "2026-12-24": 2,
     "2026-12-25": 1,
     "2027-01-01": 1,
@@ -279,5 +277,5 @@
     "840": [null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,983,988,994,1000,1013,1020,1031],
     "848": [null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,1103,1108,1114,1120,1133,1140,1151]
   },
-  "scheduleDate": 1781130300000
+  "scheduleDate": 1794581700000
 }
