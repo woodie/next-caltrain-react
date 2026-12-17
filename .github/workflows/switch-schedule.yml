@@ -22,6 +22,7 @@ jobs:
         with:
           node-version: 24
           cache: npm
+      - run: npm ci
       - id: switch
         run: npm run -s schedule:switch
       - if: steps.switch.outputs.changed == 'true'
@@ -34,8 +35,6 @@ jobs:
           git push
       # A push made with the workflow's own token doesn't start other
       # workflows, so this one deploys the switch itself.
-      - if: steps.switch.outputs.changed == 'true'
-        run: npm ci
       - if: steps.switch.outputs.changed == 'true'
         uses: google-github-actions/auth@v2
         with:
