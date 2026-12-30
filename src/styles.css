@@ -130,6 +130,39 @@ button {
   line-height: 1.2;
 }
 
+/* Home: the selected train's alert, scrolling between the buttons and the circle. */
+.alert-strip {
+  margin-top: 4px;
+  overflow: hidden;
+  font-size: var(--font-origin);
+  line-height: 32px;
+  white-space: nowrap;
+}
+
+.alert-strip span {
+  display: inline-block;
+  padding-left: 100%;
+  animation: alert-scroll linear infinite;
+}
+
+@keyframes alert-scroll {
+  to { transform: translateX(-100%); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .alert-strip {
+    padding: 0 16px;
+    line-height: 1.2;
+    text-align: center;
+    white-space: normal;
+  }
+
+  .alert-strip span {
+    padding-left: 0;
+    animation: none;
+  }
+}
+
 /* Home: the countdown circle, centered on the whole screen. */
 .home .circle {
   position: absolute;

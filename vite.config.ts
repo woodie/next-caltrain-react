@@ -21,5 +21,6 @@ export default defineConfig({
   test: {
     environment: 'jsdom',
     reporters: ['tree'],
+    execArgv: ['--no-experimental-webstorage'], // Node 26's own empty localStorage hides jsdom's
   },
 })
