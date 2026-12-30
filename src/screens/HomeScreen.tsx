@@ -1,22 +1,25 @@
 import { CaltrainService, tripDepart } from '../lib/CaltrainService'
 import { GoodTimes } from '../lib/GoodTimes'
 import { scheduleLabel } from '../lib/Schedule'
+import { alertText, type ServiceAlert } from '../lib/ServiceAlerts'
 import type { TripViewModel } from '../lib/TripViewModel'
 import { useBlink } from '../useTripViewModel'
 import { useStepDrag } from '../useStepDrag'
+import { AlertStrip } from './AlertStrip'
 import { IconButton, StationNames } from './common'
 import { CalendarIcon, ResetIcon, SwapIcon } from './icons'
 
 interface Props {
   vm: TripViewModel
   act: (change: (vm: TripViewModel) => void) => void
+  alerts: ServiceAlert[]
   showTripList: () => void
   showStationSelection: () => void
   showCalendar: () => void
   showAbout: () => void
 }
 
-export function HomeScreen ({ vm, act, showTripList, showStationSelection, showAbout, showCalendar }: Props) {
+export function HomeScreen ({ vm, act, alerts, showTripList, showStationSelection, showAbout, showCalendar }: Props) {
   const drag = useStepDrag(vm.offset, vm.trips.length, (offset) => act((vm) => vm.setOffset(offset)))
   const trip = vm.trips[drag.effectiveOffset] ?? null
   const noTrainsAtAll = vm.trips.length === 0
@@ -60,6 +63,7 @@ export function HomeScreen ({ vm, act, showTripList, showStationSelection, showA
         <span className="spacer" />
         <IconButton icon={CalendarIcon} label="Create calendar event" onClick={showCalendar} />
       </div>
+      <AlertStrip text={alertText(alerts, trip, vm.swapped)} />
 
       <div
         className="circle"

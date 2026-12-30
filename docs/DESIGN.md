@@ -111,6 +111,25 @@ A fetched schedule is validated before it's cached or used: non-empty stop
 lists, and every train's times as long as its direction's stop list. The
 cache is `localStorage`.
 
+## Train alerts
+
+When Caltrain has an alert for the selected train, it scrolls across the home
+screen above the circle, as an early KaiOS version did
+(`src/lib/ServiceAlerts.ts`, `src/useServiceAlerts.ts`).
+
+- **The feed** is the JSON behind the Real-Time Alerts tab on caltrain.com. It
+  allows any origin, so the browser reads it directly, with no server or key.
+  Caltrain doesn't document it, so it can change without notice; if it can't be
+  read, the strip isn't shown and the rest of the app is unaffected.
+- **Refreshed** every 2 minutes while the app is on screen, and on returning
+  to it.
+- **Only alerts tagged with a train number,** in English, during their active
+  period. A transfer trip shows alerts for both trains. Station and general
+  notices aren't shown.
+- **Only today's trains:** nothing for tomorrow's trips or a swapped schedule,
+  since the same train numbers run every day.
+- **With "reduce motion" on,** the text stays still and wraps.
+
 ## Screens and touch
 
 | Where | Gesture | What it does |

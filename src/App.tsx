@@ -7,6 +7,7 @@ import { HomeScreen } from './screens/HomeScreen'
 import { StationSelectionScreen } from './screens/StationSelectionScreen'
 import { TripDetailScreen } from './screens/TripDetailScreen'
 import { TripListScreen } from './screens/TripListScreen'
+import { useServiceAlerts } from './useServiceAlerts'
 import { useTripViewModel } from './useTripViewModel'
 
 type Screen =
@@ -43,6 +44,7 @@ async function loadSchedule (): Promise<Schedule> {
 // gesture (and back button) pops it, like the apps' navigation stacks.
 function Navigator ({ schedule }: { schedule: Schedule }) {
   const { vm, act } = useTripViewModel(schedule)
+  const alerts = useServiceAlerts()
   const [stack, setStack] = useState<Screen[]>([{ name: 'home' }])
 
   useEffect(() => {
@@ -64,6 +66,7 @@ function Navigator ({ schedule }: { schedule: Schedule }) {
         <HomeScreen
           vm={vm}
           act={act}
+          alerts={alerts}
           showTripList={() => push({ name: 'tripList' })}
           showStationSelection={() => push({ name: 'stationSelection' })}
           showAbout={() => push({ name: 'about' })}
