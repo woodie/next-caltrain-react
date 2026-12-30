@@ -3,22 +3,20 @@ import { fetchAlerts, type ServiceAlert } from './lib/ServiceAlerts'
 
 const refreshInterval = 2 * 60 * 1000
 
-// Caltrain's current train alerts, refreshed while the app is on screen; none if the feed can't be read.
+// Caltrain's current train alerts, fetched at most every 2 minutes and only while the app is on screen.
 export function useServiceAlerts (): ServiceAlert[] {
   const [alerts, setAlerts] = useState<ServiceAlert[]>([])
 
   useEffect(() => {
-    const refresh = () => {
-      if (document.hidden) return
+    let lastFetch = -Infinity
+    const refreshIfDue = () => {
+      if (document.hidden || Date.now() - lastFetch < refreshInterval) return
+      lastFetch = Date.now()
       fetchAlerts().then(setAlerts, () => setAlerts([]))
     }
-    refresh()
-    const timer = setInterval(refresh, refreshInterval)
-    document.addEventListener('visibilitychange', refresh)
-    return () => {
-      clearInterval(timer)
-      document.removeEventListener('visibilitychange', refresh)
-    }
+    refreshIfDue()
+    const timer = setInterval(refreshIfDue, 1000)
+    return () => clearInterval(timer)
   }, [])
 
   return alerts
