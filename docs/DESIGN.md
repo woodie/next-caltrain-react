@@ -113,7 +113,7 @@ cache is `localStorage`.
 
 ## Train alerts
 
-When Caltrain has an alert for the selected train, it scrolls across the home
+When Caltrain has an alert for the selected train or its origin station, it scrolls across the home
 screen above the circle, as an early KaiOS version did
 (`src/lib/ServiceAlerts.ts`, `src/useServiceAlerts.ts`).
 
@@ -123,9 +123,13 @@ screen above the circle, as an early KaiOS version did
   read, the strip isn't shown and the rest of the app is unaffected.
 - **Fetched at most every 2 minutes,** and only while the app is on screen.
   Coming back to the app fetches only if the last fetch is that old.
-- **Only alerts tagged with a train number,** in English, during their active
-  period. A transfer trip shows alerts for both trains. Station and general
-  notices aren't shown.
+- **Alerts for the train:** any tagged with its number, in English, during their
+  active period. A transfer trip shows alerts for both trains.
+- **Alerts for the origin station,** such as boarding on the other platform or an
+  elevator out of service, matched by Caltrain's GTFS ids (`src/lib/StationIds.ts`).
+  A notice tagged with more than half the stations is left out, since fare and
+  weather reminders are posted that way. So is a station notice that names a
+  train, since the train has its own alert.
 - **Only today's trains:** nothing for tomorrow's trips or a swapped schedule,
   since the same train numbers run every day.
 - **With "reduce motion" on,** the text stays still and wraps.
