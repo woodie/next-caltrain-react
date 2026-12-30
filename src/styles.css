@@ -134,7 +134,7 @@ button {
 .alert-strip {
   margin-top: 4px;
   overflow: hidden;
-  font-size: var(--font-train);
+  font-size: var(--font-origin);
   line-height: 32px;
   white-space: nowrap;
 }
